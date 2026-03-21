@@ -5,23 +5,23 @@
 
     <parent>
         <groupId>com.example</groupId>
-        <artifactId>product-hexagonal</artifactId>
+        <artifactId>quid-hexagonal</artifactId>
         <version>0.0.1-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>product-exposition</artifactId>
+    <artifactId>quid-exposition</artifactId>
 
     <dependencies>
         <dependency>
             <groupId>com.example</groupId>
-            <artifactId>product-application</artifactId>
+            <artifactId>quid-application</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
 
         <dependency>
             <groupId>com.example</groupId>
-            <artifactId>product-infrastructure</artifactId>
+            <artifactId>quid-infrastructure</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
 

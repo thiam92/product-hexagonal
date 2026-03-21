@@ -4,11 +4,11 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>com.example</groupId>
-	<artifactId>product-hexagonal</artifactId>
+	<artifactId>quid-hexagonal</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>pom</packaging>
 
-	<name>product-hexagonal</name>
+	<name>quid-hexagonal</name>
 	<description>Hexagonal architecture example for Product</description>
 
 	<properties>
@@ -17,10 +17,10 @@
 	</properties>
 
 	<modules>
-		<module>product-domain</module>
-		<module>product-application</module>
-		<module>product-infrastructure</module>
-		<module>product-exposition</module>
+		<module>quid-domain</module>
+		<module>quid-application</module>
+		<module>quid-infrastructure</module>
+		<module>quid-exposition</module>
 		<module>jacoco-report</module>
 	</modules>
 

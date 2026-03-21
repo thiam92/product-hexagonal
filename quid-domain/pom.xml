@@ -5,12 +5,12 @@
 
     <parent>
         <groupId>com.example</groupId>
-        <artifactId>product-hexagonal</artifactId>
+        <artifactId>quid-hexagonal</artifactId>
         <version>0.0.1-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>product-domain</artifactId>
+    <artifactId>quid-domain</artifactId>
     <packaging>jar</packaging>
 
     <name>product-domain</name>
