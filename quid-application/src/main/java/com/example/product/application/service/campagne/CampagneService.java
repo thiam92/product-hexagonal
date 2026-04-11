@@ -1,0 +1,62 @@
+package com.example.product.application.service.campagne;
+
+import com.example.product.domain.Campagne;
+import com.example.product.domain.CampagneId;
+import com.example.product.domain.port.CampagneRepository;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+@Service
+public class CampagneService {
+
+    private final CampagneRepository campagneRepository;
+
+    public CampagneService(CampagneRepository campagneRepository) {
+        this.campagneRepository = campagneRepository;
+    }
+
+    // -----------------------------
+    //   USE CASES
+    // -----------------------------
+
+    public Campagne creerCampagne(String titre, String description, LocalDateTime dateExpiration) {
+        Campagne campagne = new Campagne(
+                titre,
+                description,
+                dateExpiration
+        );
+
+        campagneRepository.save(campagne);
+        return campagne;
+    }
+
+    public Optional<Campagne> recupererCampagne(CampagneId id) {
+        return campagneRepository.findById(id);
+    }
+
+    public List<Campagne> listerCampagnes() {
+        return campagneRepository.findAll();
+    }
+
+    public void supprimerCampagne(CampagneId id) {
+        campagneRepository.delete(id);
+    }
+
+    public void publierCampagne(CampagneId id) {
+        Campagne campagne = campagneRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Campagne introuvable"));
+
+        campagne.publier();
+        campagneRepository.save(campagne);
+    }
+
+    public boolean estExpiree(CampagneId id) {
+        return campagneRepository.findById(id)
+                .map(Campagne::estExpiree)
+                .orElse(false);
+    }
+}
