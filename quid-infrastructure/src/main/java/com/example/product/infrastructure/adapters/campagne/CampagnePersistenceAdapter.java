@@ -32,8 +32,8 @@ public class CampagnePersistenceAdapter implements CampagneRepository {
     }
 
     @Override
-    public Optional<Campagne> findById(CampagneId id) {
-        return repository.findById(Long.valueOf(id.value()))
+    public Optional<Campagne> findById(Integer id) {
+        return repository.findById(Long.valueOf(id))
                 .map(mapper::toDomain);
     }
 
@@ -51,7 +51,7 @@ public class CampagnePersistenceAdapter implements CampagneRepository {
     }
 
     @Override
-    public boolean existsById(CampagneId id) {
-        return repository.existsById(Long.valueOf(id.value()));
+    public boolean existsById(Integer id) {
+        return repository.existsById(Long.valueOf(id));
     }
 }

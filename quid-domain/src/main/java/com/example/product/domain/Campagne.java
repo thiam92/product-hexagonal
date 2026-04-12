@@ -1,6 +1,8 @@
 package com.example.product.domain;
 
 
+import com.example.product.domain.question.Question;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +18,18 @@ public class Campagne {
     private final List<Question> questions = new ArrayList<>();
     private final List<Cible> cibles = new ArrayList<>();
     public Campagne(String titre,
+                    String description,
+                    LocalDateTime dateExpiration) {
+
+        this.titre = Objects.requireNonNull(titre);
+        this.description = description;
+        this.dateCreation = LocalDateTime.now();
+        this.dateExpiration = dateExpiration;
+        this.statut = StatutCampagne.BROUILLON;
+    }
+
+
+    public Campagne(Integer id,String titre,
                     String description,
                     LocalDateTime dateExpiration) {
         this.id = id;

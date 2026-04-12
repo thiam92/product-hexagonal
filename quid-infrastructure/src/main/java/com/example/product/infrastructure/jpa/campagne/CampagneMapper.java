@@ -21,6 +21,7 @@ public class CampagneMapper {
 
     public Campagne toDomain(CampagneEntity entity) {
         return new Campagne(
+                entity.getId(),
                 entity.getTitre(),
                 entity.getDescription(),
                 entity.getDateExpiration()

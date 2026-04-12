@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -34,8 +35,8 @@ public class CampagneService {
         return campagne;
     }
 
-    public Optional<Campagne> recupererCampagne(CampagneId id) {
-        return campagneRepository.findById(id);
+    public Optional<Campagne> recupererCampagne(Integer id) {
+        return Optional.ofNullable(campagneRepository.findById(id).orElseThrow(() -> new NoSuchElementException("Campagne introuvable")));
     }
 
     public List<Campagne> listerCampagnes() {
@@ -46,7 +47,7 @@ public class CampagneService {
         campagneRepository.delete(id);
     }
 
-    public void publierCampagne(CampagneId id) {
+    public void publierCampagne(Integer id) {
         Campagne campagne = campagneRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Campagne introuvable"));
 
@@ -54,7 +55,7 @@ public class CampagneService {
         campagneRepository.save(campagne);
     }
 
-    public boolean estExpiree(CampagneId id) {
+    public boolean estExpiree(Integer id) {
         return campagneRepository.findById(id)
                 .map(Campagne::estExpiree)
                 .orElse(false);

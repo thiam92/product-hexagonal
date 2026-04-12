@@ -6,10 +6,12 @@ import com.example.product.domain.Campagne;
 import com.example.product.domain.CampagneId;
 import com.example.product.exposition.controller.campagne.dto.CampagneResponse;
 import com.example.product.exposition.controller.campagne.dto.CreateCampagneRequest;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.*;
 
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/campagnes")
@@ -37,11 +39,11 @@ public class CampagneController {
     // -----------------------------------------
     //   RÉCUPÉRER UNE CAMPAGNE
     // -----------------------------------------
-    @GetMapping("/{id}")
-    public CampagneResponse getById(@PathVariable String id) {
-        Campagne campagne = campagneService.recupererCampagne(new CampagneId(id))
-                .orElseThrow(() -> new RuntimeException("Campagne introuvable"));
-        return CampagneResponse.fromDomain(campagne);
+    @Operation(summary = "Récupérer une campagne par son ID")
+    @GetMapping("/search/{id}")
+    public CampagneResponse getById(@PathVariable("id") Integer id) {
+        Optional<Campagne> campagne = campagneService.recupererCampagne(id);
+        return CampagneResponse.fromDomain(campagne.get());
     }
 
     // -----------------------------------------
@@ -68,6 +70,8 @@ public class CampagneController {
     // -----------------------------------------
     @PostMapping("/{id}/publier")
     public void publier(@PathVariable String id) {
-        campagneService.publierCampagne(new CampagneId(id));
+        campagneService.publierCampagne(Integer.valueOf(id));
     }
+
+
 }

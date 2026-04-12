@@ -12,7 +12,7 @@ public class OpenApiConfig {
     public OpenAPI apiInfo() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("Product Operation Swagger ")
+                        .title("Campagne Operation Swagger ")
                         .description("Api dor productse")
                         .version("1.0.0"));
     }

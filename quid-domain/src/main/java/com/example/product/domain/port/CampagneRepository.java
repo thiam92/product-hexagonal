@@ -9,11 +9,11 @@ import java.util.Optional;
 public interface CampagneRepository {
     void save(Campagne campagne);
 
-    Optional<Campagne> findById(CampagneId id);
+    Optional<Campagne> findById(Integer id);
 
     List<Campagne> findAll();
 
     void delete(CampagneId id);
 
-    boolean existsById(CampagneId id);
+    boolean existsById(Integer id);
 }
