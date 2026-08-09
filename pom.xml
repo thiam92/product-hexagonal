@@ -9,19 +9,18 @@
 	<packaging>pom</packaging>
 
 	<name>quid-hexagonal</name>
-	<description>Hexagonal architecture example for Product</description>
+	<description>Parent project for campaign and questionnaire hexagonal services</description>
 
 	<properties>
 		<java.version>17</java.version>
 		<spring.boot.version>3.5.0</spring.boot.version>
+		<spring.cloud.version>2025.0.0</spring.cloud.version>
 	</properties>
 
 	<modules>
-		<module>quid-domain</module>
-		<module>quid-application</module>
-		<module>quid-infrastructure</module>
-		<module>quid-exposition</module>
-		<module>jacoco-report</module>
+		<module>campagne-service</module>
+		<module>questionnaire-service</module>
+		<module>gateway-service</module>
 	</modules>
 
 	<dependencyManagement>
@@ -34,16 +33,16 @@
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-dependencies</artifactId>
+				<version>${spring.cloud.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
 		</dependencies>
 	</dependencyManagement>
 
-	<dependencies>
-		<dependency>
-			<groupId>org.springdoc</groupId>
-			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-			<version>2.8.14</version>
-		</dependency>
-	</dependencies>
 		<!-- Common dependencies for all modules can be defined here if needed -->
 	<build>
 		<pluginManagement>
