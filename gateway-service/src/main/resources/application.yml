@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: campagne-service
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/campagnes/**
+            - id: questionnaire-service-campagnes
+              uri: http://localhost:8082
+              predicates:
+                - Path=/campagnes/*/questions/**,/campagnes/*/reponses/**,/campagnes/*/questions-reponses
+            - id: questionnaire-service-reponses
+              uri: http://localhost:8082
+              predicates:
+                - Path=/questions/*/reponses,/reponses/**
+            # Routes pour agréger les specs OpenAPI dans le Swagger UI du gateway
+            - id: campagne-service-docs
+              uri: http://localhost:8081
+              predicates:
+                - Path=/campagne-service/v3/api-docs
+              filters:
+                - RewritePath=/campagne-service/v3/api-docs, /v3/api-docs
+            - id: questionnaire-service-docs
+              uri: http://localhost:8082
+              predicates:
+                - Path=/questionnaire-service/v3/api-docs
+              filters:
+                - RewritePath=/questionnaire-service/v3/api-docs, /v3/api-docs
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: campagne-service
+        url: /campagne-service/v3/api-docs
+      - name: questionnaire-service
+        url: /questionnaire-service/v3/api-docs
+    urls-primary-name: campagne-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

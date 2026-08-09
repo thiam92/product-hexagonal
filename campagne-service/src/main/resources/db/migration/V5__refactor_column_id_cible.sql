@@ -1,0 +1,1 @@
+ALTER TABLE reponse MODIFY id_cible INT NULL;

@@ -1,0 +1,34 @@
+server:
+  port: 8082
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql: TRACE
+spring:
+  application:
+    name: questionnaire-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/quid
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+
+springdoc:
+  swagger-ui:
+    enabled: false
+
+services:
+  campagne:
+    base-url: http://localhost:8081
+
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-migration-naming: true
